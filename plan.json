@@ -1,0 +1,73 @@
+{
+  "base": "45d0d08c62e787291af7cb2e107930795e44481f",
+  "candidate": "73bcf0c480667219fd4eb59dc6003032aa9f523d",
+  "allowed_paths": [
+    "CHANGELOG.md",
+    "pyproject.toml",
+    "test/utils/test_ppr.py",
+    "torch_geometric/utils/ppr.py"
+  ],
+  "regression_paths": [
+    "test/utils/test_ppr.py"
+  ],
+  "command": [
+    "bash",
+    "-ec",
+    "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider test/utils/test_ppr.py 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
+  ],
+  "timeout_seconds": 240,
+  "before": {
+    "exit": 1,
+    "contains": "AttributeError: 'tuple' object has no attribute 'name'"
+  },
+  "after": {
+    "exit": 0,
+    "contains": "3 passed"
+  },
+  "readiness": {
+    "live_entrypoint": "Personalized PageRank with Numba 0.60.0",
+    "setup": {
+      "name": "Import this checkout with Numba 0.60.0",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -c 'import torch_geometric,torch,numba,pathlib;assert pathlib.Path(torch_geometric.__file__).resolve()==pathlib.Path(\"torch_geometric/__init__.py\").resolve();assert numba.__version__==\"0.60.0\";print(\"checkout verified\",torch.__version__,numba.__version__)'"
+      ],
+      "contains": "checkout verified"
+    },
+    "controls": [
+      {
+        "kind": "normal",
+        "name": "Merge neighboring IBMB nodes",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -c 'import numpy as np,torch;from torch_geometric.loader.ibmb_loader import prime_orient_merge;assert prime_orient_merge(np.array([[0,1],[1,2]]),2,3)==[[0,1],[2]];print(\"verified\")'"
+        ],
+        "contains": "verified"
+      },
+      {
+        "kind": "boundary",
+        "name": "Keep an isolated node in CSR",
+        "command": [
+          "bash",
+          "-ec",
+          "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -c 'import numpy as np,torch;from torch_geometric import EdgeIndex;edge=EdgeIndex(torch.tensor([[0,1],[1,0]]),sparse_size=(3,3));assert edge.sort_by(\"row\")[0].get_csr()[0][0].tolist()==[0,1,2,2];print(\"verified\")'"
+        ],
+        "contains": "verified"
+      }
+    ],
+    "suite": {
+      "name": "PageRank and graph diffusion",
+      "command": [
+        "bash",
+        "-ec",
+        "set -o pipefail\nexport PYTHONPATH=\"$PWD\" NUMBA_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1\npython -m pytest -q -o addopts= --tb=short -p no:cacheprovider test/utils/test_ppr.py test/transforms/test_gdc.py 2>&1 | sed -E 's@/Users/[^ ]*/site-packages/@SITE/@g;s@/Users/[^ ]+@HOME@g;s@/private/var/folders/[^ ]+@TEMP@g;s@/var/folders/[^ ]+@TEMP@g' "
+      ],
+      "contains": "4 passed"
+    },
+    "exclusions": {
+      "failure": "Input validation is unchanged. The regression exercises the compiler failure on valid graphs."
+    }
+  }
+}

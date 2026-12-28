@@ -1,0 +1,235 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_get_ppr[None] ______________________________
+test/utils/test_ppr.py:14: in test_get_ppr
+    edge_index, edge_weight = get_ppr(
+torch_geometric/utils/ppr.py:113: in get_ppr
+    cols, weights = _get_ppr_numba(
+SITE/numba/core/dispatcher.py:442: in _compile_for_args
+    raise e
+SITE/numba/core/dispatcher.py:375: in _compile_for_args
+    return_val = self.compile(tuple(argtypes))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:905: in compile
+    cres = self._compiler.compile(args, return_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:80: in compile
+    status, retval = self._compile_cached(args, return_type)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:94: in _compile_cached
+    retval = self._compile_core(args, return_type)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:107: in _compile_core
+    cres = compiler.compile_extra(self.targetdescr.typing_context,
+SITE/numba/core/compiler.py:744: in compile_extra
+    return pipeline.compile_extra(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:438: in compile_extra
+    return self._compile_bytecode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:506: in _compile_bytecode
+    return self._compile_core()
+           ^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:481: in _compile_core
+    raise e
+SITE/numba/core/compiler.py:472: in _compile_core
+    pm.run(self.state)
+SITE/numba/core/compiler_machinery.py:364: in run
+    raise e
+SITE/numba/core/compiler_machinery.py:356: in run
+    self._runPass(idx, pass_inst, state)
+SITE/numba/core/compiler_lock.py:35: in _acquire_compile_lock
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler_machinery.py:311: in _runPass
+    mutated |= check(pss.run_pass, internal_state)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler_machinery.py:273: in check
+    mangled = func(compiler_state)
+              ^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/typed_passes.py:468: in run_pass
+    lower.lower()
+SITE/numba/core/lowering.py:187: in lower
+    self.lower_normal_function(self.fndesc)
+SITE/numba/core/lowering.py:226: in lower_normal_function
+    entry_block_tail = self.lower_function_body()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/lowering.py:256: in lower_function_body
+    self.lower_block(block)
+SITE/numba/core/lowering.py:270: in lower_block
+    self.lower_inst(inst)
+SITE/numba/parfors/parfor_lowering.py:51: in lower_inst
+    _lower_parfor_parallel(self, inst)
+SITE/numba/parfors/parfor_lowering.py:67: in _lower_parfor_parallel
+    return _lower_parfor_parallel_std(lowerer, parfor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/parfors/parfor_lowering.py:349: in _lower_parfor_parallel_std
+    exp_name_to_tuple_var) = _create_gufunc_for_parfor_body(
+SITE/numba/parfors/parfor_lowering.py:1500: in _create_gufunc_for_parfor_body
+    hoisted, not_hoisted = hoist(parfor_params, loop_body, typemap, wrapped_blocks)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/parfors/parfor_lowering.py:975: in hoist
+    find_setitems_body(setitems, itemsset, loop_body, typemap)
+SITE/numba/parfors/parfor_lowering.py:950: in find_setitems_body
+    find_setitems_block(setitems, itemsset, block, typemap)
+SITE/numba/parfors/parfor_lowering.py:936: in find_setitems_block
+    if getattr(typemap[item.name], "mutable", False):
+                       ^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'name'
+____________________________ test_get_ppr[target1] _____________________________
+test/utils/test_ppr.py:14: in test_get_ppr
+    edge_index, edge_weight = get_ppr(
+torch_geometric/utils/ppr.py:113: in get_ppr
+    cols, weights = _get_ppr_numba(
+SITE/numba/core/dispatcher.py:442: in _compile_for_args
+    raise e
+SITE/numba/core/dispatcher.py:375: in _compile_for_args
+    return_val = self.compile(tuple(argtypes))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:905: in compile
+    cres = self._compiler.compile(args, return_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:80: in compile
+    status, retval = self._compile_cached(args, return_type)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:94: in _compile_cached
+    retval = self._compile_core(args, return_type)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:107: in _compile_core
+    cres = compiler.compile_extra(self.targetdescr.typing_context,
+SITE/numba/core/compiler.py:744: in compile_extra
+    return pipeline.compile_extra(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:438: in compile_extra
+    return self._compile_bytecode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:506: in _compile_bytecode
+    return self._compile_core()
+           ^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:481: in _compile_core
+    raise e
+SITE/numba/core/compiler.py:472: in _compile_core
+    pm.run(self.state)
+SITE/numba/core/compiler_machinery.py:364: in run
+    raise e
+SITE/numba/core/compiler_machinery.py:356: in run
+    self._runPass(idx, pass_inst, state)
+SITE/numba/core/compiler_lock.py:35: in _acquire_compile_lock
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler_machinery.py:311: in _runPass
+    mutated |= check(pss.run_pass, internal_state)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler_machinery.py:273: in check
+    mangled = func(compiler_state)
+              ^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/typed_passes.py:468: in run_pass
+    lower.lower()
+SITE/numba/core/lowering.py:187: in lower
+    self.lower_normal_function(self.fndesc)
+SITE/numba/core/lowering.py:226: in lower_normal_function
+    entry_block_tail = self.lower_function_body()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/lowering.py:256: in lower_function_body
+    self.lower_block(block)
+SITE/numba/core/lowering.py:270: in lower_block
+    self.lower_inst(inst)
+SITE/numba/parfors/parfor_lowering.py:51: in lower_inst
+    _lower_parfor_parallel(self, inst)
+SITE/numba/parfors/parfor_lowering.py:67: in _lower_parfor_parallel
+    return _lower_parfor_parallel_std(lowerer, parfor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/parfors/parfor_lowering.py:349: in _lower_parfor_parallel_std
+    exp_name_to_tuple_var) = _create_gufunc_for_parfor_body(
+SITE/numba/parfors/parfor_lowering.py:1500: in _create_gufunc_for_parfor_body
+    hoisted, not_hoisted = hoist(parfor_params, loop_body, typemap, wrapped_blocks)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/parfors/parfor_lowering.py:975: in hoist
+    find_setitems_body(setitems, itemsset, loop_body, typemap)
+SITE/numba/parfors/parfor_lowering.py:950: in find_setitems_body
+    find_setitems_block(setitems, itemsset, block, typemap)
+SITE/numba/parfors/parfor_lowering.py:936: in find_setitems_block
+    if getattr(typemap[item.name], "mutable", False):
+                       ^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'name'
+_________________________ test_get_ppr_two_node_cycle __________________________
+test/utils/test_ppr.py:34: in test_get_ppr_two_node_cycle
+    index, weight = get_ppr(edge_index, alpha=0.5, eps=1e-7,
+torch_geometric/utils/ppr.py:113: in get_ppr
+    cols, weights = _get_ppr_numba(
+SITE/numba/core/dispatcher.py:442: in _compile_for_args
+    raise e
+SITE/numba/core/dispatcher.py:375: in _compile_for_args
+    return_val = self.compile(tuple(argtypes))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:905: in compile
+    cres = self._compiler.compile(args, return_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:80: in compile
+    status, retval = self._compile_cached(args, return_type)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:94: in _compile_cached
+    retval = self._compile_core(args, return_type)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/dispatcher.py:107: in _compile_core
+    cres = compiler.compile_extra(self.targetdescr.typing_context,
+SITE/numba/core/compiler.py:744: in compile_extra
+    return pipeline.compile_extra(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:438: in compile_extra
+    return self._compile_bytecode()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:506: in _compile_bytecode
+    return self._compile_core()
+           ^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler.py:481: in _compile_core
+    raise e
+SITE/numba/core/compiler.py:472: in _compile_core
+    pm.run(self.state)
+SITE/numba/core/compiler_machinery.py:364: in run
+    raise e
+SITE/numba/core/compiler_machinery.py:356: in run
+    self._runPass(idx, pass_inst, state)
+SITE/numba/core/compiler_lock.py:35: in _acquire_compile_lock
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler_machinery.py:311: in _runPass
+    mutated |= check(pss.run_pass, internal_state)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/compiler_machinery.py:273: in check
+    mangled = func(compiler_state)
+              ^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/typed_passes.py:468: in run_pass
+    lower.lower()
+SITE/numba/core/lowering.py:187: in lower
+    self.lower_normal_function(self.fndesc)
+SITE/numba/core/lowering.py:226: in lower_normal_function
+    entry_block_tail = self.lower_function_body()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/core/lowering.py:256: in lower_function_body
+    self.lower_block(block)
+SITE/numba/core/lowering.py:270: in lower_block
+    self.lower_inst(inst)
+SITE/numba/parfors/parfor_lowering.py:51: in lower_inst
+    _lower_parfor_parallel(self, inst)
+SITE/numba/parfors/parfor_lowering.py:67: in _lower_parfor_parallel
+    return _lower_parfor_parallel_std(lowerer, parfor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/parfors/parfor_lowering.py:349: in _lower_parfor_parallel_std
+    exp_name_to_tuple_var) = _create_gufunc_for_parfor_body(
+SITE/numba/parfors/parfor_lowering.py:1500: in _create_gufunc_for_parfor_body
+    hoisted, not_hoisted = hoist(parfor_params, loop_body, typemap, wrapped_blocks)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SITE/numba/parfors/parfor_lowering.py:975: in hoist
+    find_setitems_body(setitems, itemsset, loop_body, typemap)
+SITE/numba/parfors/parfor_lowering.py:950: in find_setitems_body
+    find_setitems_block(setitems, itemsset, block, typemap)
+SITE/numba/parfors/parfor_lowering.py:936: in find_setitems_block
+    if getattr(typemap[item.name], "mutable", False):
+                       ^^^^^^^^^
+E   AttributeError: 'tuple' object has no attribute 'name'
+=========================== short test summary info ============================
+FAILED test/utils/test_ppr.py::test_get_ppr[None] - AttributeError: 'tuple' o...
+FAILED test/utils/test_ppr.py::test_get_ppr[target1] - AttributeError: 'tuple...
+FAILED test/utils/test_ppr.py::test_get_ppr_two_node_cycle - AttributeError: ...
+3 failed in 0.78s
